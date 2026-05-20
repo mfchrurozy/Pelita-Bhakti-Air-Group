@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pelita Bhakti Air Group Ecosystem 2026</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --navy:#061427;
+      --navy2:#081b33;
+      --blue:#0ea5ff;
+      --cyan:#7de7ff;
+      --gold:#f6c453;
+      --white:#ffffff;
+      --glass:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.15);
+      --shadow:0 10px 40px rgba(0,0,0,.45);
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#020817;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top right, rgba(14,165,255,.15), transparent 30%),
+      radial-gradient(circle at bottom left, rgba(246,196,83,.15), transparent 30%);
+      z-index:-2;
+    }
+
+    .hero-bg{
+      position:absolute;
+      inset:0;
+      background:
+      linear-gradient(rgba(2,6,23,.75), rgba(2,6,23,.92)),
+      url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop') center/cover;
+      z-index:-1;
+      animation:zoomBg 20s infinite alternate;
+    }
+
+    @keyframes zoomBg{
+      from{transform:scale(1);}
+      to{transform:scale(1.08);}
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(14px);
+      background:rgba(3,7,18,.45);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    nav{
+      max-width:1400px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px;
+    }
+
+    .logo{
+      font-size:1.4rem;
+      font-weight:800;
+      letter-spacing:1px;
+      color:var(--white);
+    }
+
+    .logo span{
+      color:var(--gold);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-size:.95rem;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    .hero{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:140px 20px 80px;
+    }
+
+    .hero-content{
+      max-width:1000px;
+      z-index:2;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 18px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.08);
+      backdrop-filter:blur(12px);
+      border-radius:999px;
+      margin-bottom:28px;
+      color:var(--cyan);
+      font-size:.9rem;
+    }
+
+    h1{
+      font-size:clamp(3rem,7vw,6rem);
+      line-height:1.05;
+      font-weight:900;
+      margin-bottom:20px;
+    }
+
+    h1 span{
+      background:linear-gradient(to right,var(--gold),white);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .subtitle{
+      font-size:1.35rem;
+      color:var(--gold);
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    .desc{
+      max-width:850px;
+      margin:auto;
+      line-height:1.8;
+      color:#cbd5e1;
+      font-size:1.05rem;
+    }
+
+    .hero-buttons{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:18px;
+    }
+
+    .btn{
+      padding:16px 30px;
+      border-radius:16px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      transition:.4s;
+      text-decoration:none;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold),#ffdb8b);
+      color:#081120;
+      box-shadow:0 10px 30px rgba(246,196,83,.35);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.08);
+      color:white;
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(14px);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .stats{
+      margin-top:70px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+    }
+
+    .stat-card{
+      padding:28px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:24px;
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+    }
+
+    .stat-card h2{
+      font-size:2.3rem;
+      color:var(--gold);
+      margin-bottom:8px;
+    }
+
+    section{
+      padding:110px 20px;
+      position:relative;
+    }
+
+    .container{
+      max-width:1400px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      margin-bottom:18px;
+    }
+
+    .section-title p{
+      color:#94a3b8;
+      max-width:800px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:28px;
+      padding:35px;
+      backdrop-filter:blur(14px);
+      transition:.5s;
+      overflow:hidden;
+      position:relative;
+      box-shadow:var(--shadow);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(14,165,255,.15),rgba(246,196,83,.05));
+      opacity:0;
+      transition:.5s;
+    }
+
+    .card:hover::before{
+      opacity:1;
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      border-color:rgba(246,196,83,.45);
+    }
+
+    .card i{
+      font-size:2rem;
+      color:var(--gold);
+      margin-bottom:24px;
+    }
+
+    .card h3{
+      margin-bottom:16px;
+      font-size:1.5rem;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#cbd5e1;
+    }
+
+    .fleet{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+    }
+
+    .fleet-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:26px;
+      height:360px;
+      background:#0f172a;
+      box-shadow:var(--shadow);
+    }
+
+    .fleet-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:1s;
+    }
+
+    .fleet-card:hover img{
+      transform:scale(1.12);
+    }
+
+    .fleet-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.95),transparent);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:28px;
+    }
+
+    .route-map{
+      padding:50px;
+      border-radius:30px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      text-align:center;
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+    }
+
+    .route-map img{
+      width:100%;
+      border-radius:20px;
+      margin-top:20px;
+    }
+
+    .destinations{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      justify-content:center;
+    }
+
+    .pill{
+      padding:14px 22px;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(12px);
+    }
+
+    footer{
+      background:#020617;
+      padding:90px 20px 40px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:40px;
+      margin-bottom:50px;
+    }
+
+    .footer-col h3{
+      margin-bottom:20px;
+      color:var(--gold);
+    }
+
+    .footer-col a{
+      display:block;
+      margin-bottom:12px;
+      color:#cbd5e1;
+      text-decoration:none;
+    }
+
+    .footer-bottom{
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:30px;
+      color:#94a3b8;
+    }
+
+    .floating-wa{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:68px;
+      height:68px;
+      border-radius:50%;
+      background:#25D366;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2rem;
+      color:white;
+      text-decoration:none;
+      z-index:999;
+      box-shadow:0 10px 30px rgba(37,211,102,.4);
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.08);}
+      100%{transform:scale(1);}
+    }
+
+    .particles span{
+      position:absolute;
+      width:5px;
+      height:5px;
+      background:white;
+      border-radius:50%;
+      opacity:.5;
+      animation:float 20s linear infinite;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) scale(0);
+      }
+      to{
+        transform:translateY(-10vh) scale(1);
+      }
+    }
+
+    @media(max-width:900px){
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      h1{
+        font-size:3rem;
+      }
+
+      .section-title h2{
+        font-size:2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="particles">
+    <span style="left:10%;animation-duration:18s;"></span>
+    <span style="left:20%;animation-duration:24s;"></span>
+    <span style="left:35%;animation-duration:17s;"></span>
+    <span style="left:55%;animation-duration:20s;"></span>
+    <span style="left:75%;animation-duration:26s;"></span>
+    <span style="left:90%;animation-duration:19s;"></span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">
+        PELITA <span>BHAKTI AIR</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#">HOME</a>
+        <a href="#">OUR BRANDS</a>
+        <a href="#">FLEET</a>
+        <a href="#">GLOBAL ROUTES</a>
+        <a href="#">DESTINATIONS</a>
+        <a href="#">SERVICES</a>
+        <a href="#">NEWS</a>
+        <a href="#">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+
+      <div class="tag">
+        GLOBAL AIRLINE ECOSYSTEM 2026
+      </div>
+
+      <h1>
+        PELITA BHAKTI <span>AIR GROUP</span>
+      </h1>
+
+      <div class="subtitle">
+        “We Make People Explore The World”
+      </div>
+
+      <p class="desc">
+        Menghubungkan dunia dari jantung Indonesia melalui jaringan penerbangan global premium,
+        teknologi modern, dan pengalaman perjalanan kelas dunia dengan ekosistem aviasi futuristik.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">Book Flight</a>
+        <a href="#" class="btn btn-secondary">Explore Destinations</a>
+        <a href="#" class="btn btn-secondary">Join Miles Program</a>
+        <a href="#" class="btn btn-secondary">Cargo & Parcel MBG</a>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <h2>681</h2>
+          <p>Total Aircraft Fleet</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>22</h2>
+          <p>Global Aviation Hubs</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>180+</h2>
+          <p>International Routes</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>95M+</h2>
+          <p>Annual Passengers</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUR BRANDS -->
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>OUR BRANDS</h2>
+        <p>
+          Luxury aviation ecosystem with premium airline services,
+          smart connectivity, and aerospace engineering solutions.
+        </p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <i class="fa-solid fa-plane"></i>
+          <h3>Pelita Bhakti Air</h3>
+          <p>
+            Full Service Global Airline dengan Luxury First & Business Class
+            serta spesialis long-haul international premium routes.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-cloud"></i>
+          <h3>Zenova Air</h3>
+          <p>
+            Smart low-cost carrier dengan green aviation concept,
+            digital cabin experience, dan AI smart ecosystem.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-earth-asia"></i>
+          <h3>Zerava Air</h3>
+          <p>
+            Regional smart connectivity airline dengan jaringan point-to-point
+            ultra efisien dan cepat.
+          </p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          <h3>PBAMF AeroAsia</h3>
+          <p>
+            Indonesia largest MRO ecosystem untuk aircraft maintenance,
+            engineering, painting, dan aviation training center.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>FLEET GALLERY — 681 AIRCRAFT</h2>
+        <p>
+          Modern ultra premium fleet ecosystem with long haul global aircraft capability.
+        </p>
+      </div>
+
+      <div class="fleet">
+
+        <div class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop">
+          <div class="fleet-overlay">
+            <h3>Boeing 777-9</h3>
+            <p>Ultra Long Haul Luxury Aircraft</p>
+          </div>
+        </div>
+
+        <div class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1529074963764-98f45c47344b?q=80&w=1974&auto=format&fit=crop">
+          <div class="fleet-overlay">
+            <h3>Airbus A380-800</h3>
+            <p>World Class Premium Double Deck</p>
+          </div>
+        </div>
+
+        <div class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1974&auto=format&fit=crop">
+          <div class="fleet-overlay">
+            <h3>Boeing 787-10 Dreamliner</h3>
+            <p>Smart Cabin Experience</p>
+          </div>
+        </div>
+
+        <div class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?q=80&w=2070&auto=format&fit=crop">
+          <div class="fleet-overlay">
+            <h3>Airbus A350-900</h3>
+            <p>Future Aviation Efficiency</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GLOBAL ROUTES -->
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>GLOBAL ROUTES & 22 HUBS</h2>
+        <p>
+          Worldwide aviation connectivity system connecting Indonesia to global destinations.
+        </p>
+      </div>
+
+      <div class="route-map">
+        <h3>Interactive Global Aviation Network</h3>
+
+        <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=2070&auto=format&fit=crop">
+
+        <div class="destinations" style="margin-top:35px;">
+          <div class="pill">CGK</div>
+          <div class="pill">SUB</div>
+          <div class="pill">DPS</div>
+          <div class="pill">SYD</div>
+          <div class="pill">NRT</div>
+          <div class="pill">LHR</div>
+          <div class="pill">LAX</div>
+          <div class="pill">JED</div>
+          <div class="pill">HND</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>GLOBAL DESTINATIONS</h2>
+        <p>
+          Premium worldwide tourism and business connectivity ecosystem.
+        </p>
+      </div>
+
+      <div class="destinations">
+
+        <div class="pill">London</div>
+        <div class="pill">Paris</div>
+        <div class="pill">Amsterdam</div>
+        <div class="pill">Frankfurt</div>
+        <div class="pill">Rome</div>
+        <div class="pill">Dubai</div>
+        <div class="pill">Doha</div>
+        <div class="pill">Tokyo</div>
+        <div class="pill">Osaka</div>
+        <div class="pill">Seoul</div>
+        <div class="pill">Sydney</div>
+        <div class="pill">Melbourne</div>
+        <div class="pill">Los Angeles</div>
+        <div class="pill">New York</div>
+        <div class="pill">Toronto</div>
+        <div class="pill">Jeddah</div>
+        <div class="pill">Madinah</div>
+        <div class="pill">São Paulo</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>PREMIUM SERVICES</h2>
+        <p>
+          Enterprise-class aviation services with luxury travel ecosystem.
+        </p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <i class="fa-solid fa-crown"></i>
+          <h3>Airport Lounge</h3>
+          <p>Luxury premium airport lounge experience with global hospitality standards.</p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-briefcase"></i>
+          <h3>Corporate Travel</h3>
+          <p>Smart business aviation solutions with AI integrated travel management.</p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-shield-heart"></i>
+          <h3>Medical Assistance</h3>
+          <p>International aviation medical support and passenger safety services.</p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-plane-departure"></i>
+          <h3>VIP Charter</h3>
+          <p>Private executive aviation services with premium global charter network.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WONDERFUL INDONESIA -->
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>WONDERFUL INDONESIA</h2>
+        <p>
+          Explore Indonesia’s premium tourism destinations with cinematic travel experience.
+        </p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Bali</h3>
+          <p>Luxury island paradise with premium resorts and world-class beaches.</p>
+        </div>
+
+        <div class="card">
+          <h3>Raja Ampat</h3>
+          <p>Global marine biodiversity destination with ultra premium diving experience.</p>
+        </div>
+
+        <div class="card">
+          <h3>Labuan Bajo</h3>
+          <p>Luxury gateway to Komodo National Park and premium island adventure.</p>
+        </div>
+
+        <div class="card">
+          <h3>Danau Toba</h3>
+          <p>Volcanic lake destination with immersive cultural tourism experience.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>CONTACT CENTER</h2>
+        <p>
+          24/7 global airline support ecosystem with AI customer assistance.
+        </p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <i class="fa-brands fa-whatsapp"></i>
+          <h3>WhatsApp Support</h3>
+          <p>+62 857-3142-3812</p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-headset"></i>
+          <h3>AI Virtual Assistant</h3>
+          <p>Premium aviation customer support with intelligent airline ecosystem.</p>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-location-dot"></i>
+          <h3>Global Office Network</h3>
+          <p>Worldwide airline office connectivity and international support centers.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-col">
+          <h3>Pelita Bhakti Air</h3>
+          <a href="#">Home</a>
+          <a href="#">Fleet Gallery</a>
+          <a href="#">Global Routes</a>
+          <a href="#">Destinations</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Services</h3>
+          <a href="#">Cargo</a>
+          <a href="#">Charter</a>
+          <a href="#">Miles Program</a>
+          <a href="#">Airport Lounge</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Support</h3>
+          <a href="#">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Refund</a>
+          <a href="#">Medical Assistance</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Global Alliance</h3>
+          <a href="#">Sky Network</a>
+          <a href="#">Worldwide Hubs</a>
+          <a href="#">Codeshare Routes</a>
+          <a href="#">Travel Ecosystem</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <h3 style="margin-bottom:12px;">
+          “We Make People Explore The World”
+        </h3>
+
+        <p>
+          © 2026 Pelita Bhakti Air Group Ecosystem — Global Premium Airline Experience
+        </p>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/6285731423812" class="floating-wa">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+
+    // Navbar Blur Scroll Effect
+    window.addEventListener('scroll', () => {
+
+      const header = document.querySelector('header');
+
+      if(window.scrollY > 50){
+        header.style.background = 'rgba(2,6,23,.85)';
+      }else{
+        header.style.background = 'rgba(3,7,18,.45)';
+      }
+
+    });
+
+    // Animated Counter
+    const counters = document.querySelectorAll('.stat-card h2');
+
+    counters.forEach(counter => {
+
+      const updateCounter = () => {
+
+        const target = +counter.innerText.replace(/\D/g,'');
+        let current = +counter.getAttribute('data-count') || 0;
+
+        const increment = target / 60;
+
+        if(current < target){
+
+          current += increment;
+          counter.setAttribute('data-count', current);
+          counter.innerText = Math.ceil(current);
+
+          requestAnimationFrame(updateCounter);
+
+        }else{
+
+          counter.innerText = target + (counter.innerText.includes('+') ? '+' : '');
+
+        }
+
+      };
+
+      updateCounter();
+
+    });
+
+  </script>
+
+</body>
+</html>
